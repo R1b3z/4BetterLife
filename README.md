@@ -1,7 +1,23 @@
-# APP 4 Better Life
+<div align="center">
+
+# 4BetterLife API
+
+![Last commit](https://img.shields.io/github/last-commit/R1b3z/4BetterLife)
+![Java](https://img.shields.io/badge/java-25%2B-blue?logo=java&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
+![License](https://img.shields.io/github/license/R1b3z/4BetterLife)
+
+
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=a7c957&center=true&vCenter=true&width=800&lines=Backend+API+%7C+Made+With+SprintBoot;Java+25" alt="Typing SVG" />
+
+</div>
+
+
+## APP 4 Better Life
 
 Aplicação para o dia a dia, criada para ajudar a não esquecer de comer, controlar as quantidades ingeridas. 
-Treinar adequadamente, Dormir melhor e não esquecer de **Beber água** regularmente.
+Treinar adequadamente, Dormir melhor e **Beber água** regularmente.
 
 ## Sleep Track
 
