@@ -1,7 +1,9 @@
 package dev.afonsoribeiro.betterlifeapi.hydration;
 
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -22,8 +24,8 @@ public class HydrationService {
         return waterLogRepository.save(new WaterLog(userId, request.amountMl(), Instant.now()));
     }
 
-    List<WaterLog> findAll(){
-        return waterLogRepository.findAll();
+    List<WaterLog> findAllByUserId(UUID userId){
+        return waterLogRepository.findAllByUserIdOrderByLoggedAtDesc(userId);
     }
 
     public DailyHidrationResponse getTodaySummary(UUID userId){
@@ -41,7 +43,10 @@ public class HydrationService {
 
     @Transactional
     public void delete(UUID id, UUID userId){
-        waterLogRepository.deleteByIdAndUserId(id, userId);
+        long deleted = waterLogRepository.deleteByIdAndUserId(id, userId);
+        if (deleted == 0) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Water log not found");
+        }
     }
 
 }

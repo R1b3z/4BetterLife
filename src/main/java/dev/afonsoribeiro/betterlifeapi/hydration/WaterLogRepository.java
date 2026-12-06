@@ -9,8 +9,10 @@ import java.util.UUID;
 interface WaterLogRepository extends JpaRepository<WaterLog, UUID> {
 
     // Personalized Queries
-    void deleteByIdAndUserId(UUID id, UUID userId);
+    long deleteByIdAndUserId(UUID id, UUID userId);
 
     List<WaterLog> findAllByUserIdAndLoggedAtBetween(UUID userId, Instant start, Instant end);
+
+    List<WaterLog> findAllByUserIdOrderByLoggedAtDesc(UUID userId);
 
 }
